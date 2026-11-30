@@ -32,3 +32,8 @@ export type category = Prisma.categoryModel
  * 
  */
 export type expense = Prisma.expenseModel
+/**
+ * Model income
+ * 
+ */
+export type income = Prisma.incomeModel

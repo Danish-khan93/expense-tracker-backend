@@ -11,4 +11,5 @@
 export type * from './models/user.ts'
 export type * from './models/category.ts'
 export type * from './models/expense.ts'
+export type * from './models/income.ts'
 export type * from './commonInputTypes.ts'

@@ -234,6 +234,7 @@ export type userWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"user"> | Date | string
   categories?: Prisma.CategoryListRelationFilter
   expenses?: Prisma.ExpenseListRelationFilter
+  incomes?: Prisma.IncomeListRelationFilter
 }
 
 export type userOrderByWithRelationInput = {
@@ -246,6 +247,7 @@ export type userOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   categories?: Prisma.categoryOrderByRelationAggregateInput
   expenses?: Prisma.expenseOrderByRelationAggregateInput
+  incomes?: Prisma.incomeOrderByRelationAggregateInput
 }
 
 export type userWhereUniqueInput = Prisma.AtLeast<{
@@ -261,6 +263,7 @@ export type userWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"user"> | Date | string
   categories?: Prisma.CategoryListRelationFilter
   expenses?: Prisma.ExpenseListRelationFilter
+  incomes?: Prisma.IncomeListRelationFilter
 }, "id" | "email">
 
 export type userOrderByWithAggregationInput = {
@@ -300,6 +303,7 @@ export type userCreateInput = {
   updatedAt?: Date | string
   categories?: Prisma.categoryCreateNestedManyWithoutUserInput
   expenses?: Prisma.expenseCreateNestedManyWithoutUserInput
+  incomes?: Prisma.incomeCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateInput = {
@@ -312,6 +316,7 @@ export type userUncheckedCreateInput = {
   updatedAt?: Date | string
   categories?: Prisma.categoryUncheckedCreateNestedManyWithoutUserInput
   expenses?: Prisma.expenseUncheckedCreateNestedManyWithoutUserInput
+  incomes?: Prisma.incomeUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userUpdateInput = {
@@ -323,6 +328,7 @@ export type userUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.categoryUpdateManyWithoutUserNestedInput
   expenses?: Prisma.expenseUpdateManyWithoutUserNestedInput
+  incomes?: Prisma.incomeUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateInput = {
@@ -335,6 +341,7 @@ export type userUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.categoryUncheckedUpdateManyWithoutUserNestedInput
   expenses?: Prisma.expenseUncheckedUpdateManyWithoutUserNestedInput
+  incomes?: Prisma.incomeUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateManyInput = {
@@ -457,6 +464,20 @@ export type userUpdateOneRequiredWithoutExpensesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutExpensesInput, Prisma.userUpdateWithoutExpensesInput>, Prisma.userUncheckedUpdateWithoutExpensesInput>
 }
 
+export type userCreateNestedOneWithoutIncomesInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutIncomesInput, Prisma.userUncheckedCreateWithoutIncomesInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutIncomesInput
+  connect?: Prisma.userWhereUniqueInput
+}
+
+export type userUpdateOneRequiredWithoutIncomesNestedInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutIncomesInput, Prisma.userUncheckedCreateWithoutIncomesInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutIncomesInput
+  upsert?: Prisma.userUpsertWithoutIncomesInput
+  connect?: Prisma.userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutIncomesInput, Prisma.userUpdateWithoutIncomesInput>, Prisma.userUncheckedUpdateWithoutIncomesInput>
+}
+
 export type userCreateWithoutCategoriesInput = {
   fullName: string
   email: string
@@ -465,6 +486,7 @@ export type userCreateWithoutCategoriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   expenses?: Prisma.expenseCreateNestedManyWithoutUserInput
+  incomes?: Prisma.incomeCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutCategoriesInput = {
@@ -476,6 +498,7 @@ export type userUncheckedCreateWithoutCategoriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   expenses?: Prisma.expenseUncheckedCreateNestedManyWithoutUserInput
+  incomes?: Prisma.incomeUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutCategoriesInput = {
@@ -502,6 +525,7 @@ export type userUpdateWithoutCategoriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expenses?: Prisma.expenseUpdateManyWithoutUserNestedInput
+  incomes?: Prisma.incomeUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutCategoriesInput = {
@@ -513,6 +537,7 @@ export type userUncheckedUpdateWithoutCategoriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expenses?: Prisma.expenseUncheckedUpdateManyWithoutUserNestedInput
+  incomes?: Prisma.incomeUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutExpensesInput = {
@@ -523,6 +548,7 @@ export type userCreateWithoutExpensesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.categoryCreateNestedManyWithoutUserInput
+  incomes?: Prisma.incomeCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutExpensesInput = {
@@ -534,6 +560,7 @@ export type userUncheckedCreateWithoutExpensesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.categoryUncheckedCreateNestedManyWithoutUserInput
+  incomes?: Prisma.incomeUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutExpensesInput = {
@@ -560,6 +587,7 @@ export type userUpdateWithoutExpensesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.categoryUpdateManyWithoutUserNestedInput
+  incomes?: Prisma.incomeUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutExpensesInput = {
@@ -571,6 +599,69 @@ export type userUncheckedUpdateWithoutExpensesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.categoryUncheckedUpdateManyWithoutUserNestedInput
+  incomes?: Prisma.incomeUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type userCreateWithoutIncomesInput = {
+  fullName: string
+  email: string
+  password: string
+  refreshToken?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categories?: Prisma.categoryCreateNestedManyWithoutUserInput
+  expenses?: Prisma.expenseCreateNestedManyWithoutUserInput
+}
+
+export type userUncheckedCreateWithoutIncomesInput = {
+  id?: number
+  fullName: string
+  email: string
+  password: string
+  refreshToken?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categories?: Prisma.categoryUncheckedCreateNestedManyWithoutUserInput
+  expenses?: Prisma.expenseUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type userCreateOrConnectWithoutIncomesInput = {
+  where: Prisma.userWhereUniqueInput
+  create: Prisma.XOR<Prisma.userCreateWithoutIncomesInput, Prisma.userUncheckedCreateWithoutIncomesInput>
+}
+
+export type userUpsertWithoutIncomesInput = {
+  update: Prisma.XOR<Prisma.userUpdateWithoutIncomesInput, Prisma.userUncheckedUpdateWithoutIncomesInput>
+  create: Prisma.XOR<Prisma.userCreateWithoutIncomesInput, Prisma.userUncheckedCreateWithoutIncomesInput>
+  where?: Prisma.userWhereInput
+}
+
+export type userUpdateToOneWithWhereWithoutIncomesInput = {
+  where?: Prisma.userWhereInput
+  data: Prisma.XOR<Prisma.userUpdateWithoutIncomesInput, Prisma.userUncheckedUpdateWithoutIncomesInput>
+}
+
+export type userUpdateWithoutIncomesInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categories?: Prisma.categoryUpdateManyWithoutUserNestedInput
+  expenses?: Prisma.expenseUpdateManyWithoutUserNestedInput
+}
+
+export type userUncheckedUpdateWithoutIncomesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categories?: Prisma.categoryUncheckedUpdateManyWithoutUserNestedInput
+  expenses?: Prisma.expenseUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -581,11 +672,13 @@ export type userUncheckedUpdateWithoutExpensesInput = {
 export type UserCountOutputType = {
   categories: number
   expenses: number
+  incomes: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   categories?: boolean | UserCountOutputTypeCountCategoriesArgs
   expenses?: boolean | UserCountOutputTypeCountExpensesArgs
+  incomes?: boolean | UserCountOutputTypeCountIncomesArgs
 }
 
 /**
@@ -612,6 +705,13 @@ export type UserCountOutputTypeCountExpensesArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.expenseWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIncomesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.incomeWhereInput
+}
+
 
 export type userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -623,6 +723,7 @@ export type userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   categories?: boolean | Prisma.user$categoriesArgs<ExtArgs>
   expenses?: boolean | Prisma.user$expensesArgs<ExtArgs>
+  incomes?: boolean | Prisma.user$incomesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -660,6 +761,7 @@ export type userOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type userInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   categories?: boolean | Prisma.user$categoriesArgs<ExtArgs>
   expenses?: boolean | Prisma.user$expensesArgs<ExtArgs>
+  incomes?: boolean | Prisma.user$incomesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type userIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -670,6 +772,7 @@ export type $userPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     categories: Prisma.$categoryPayload<ExtArgs>[]
     expenses: Prisma.$expensePayload<ExtArgs>[]
+    incomes: Prisma.$incomePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1075,6 +1178,7 @@ export interface Prisma__userClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   categories<T extends Prisma.user$categoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$categoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   expenses<T extends Prisma.user$expensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$expensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$expensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  incomes<T extends Prisma.user$incomesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$incomesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$incomePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1544,6 +1648,30 @@ export type user$expensesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.ExpenseScalarFieldEnum | Prisma.ExpenseScalarFieldEnum[]
+}
+
+/**
+ * user.incomes
+ */
+export type user$incomesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the income
+   */
+  select?: Prisma.incomeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the income
+   */
+  omit?: Prisma.incomeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.incomeInclude<ExtArgs> | null
+  where?: Prisma.incomeWhereInput
+  orderBy?: Prisma.incomeOrderByWithRelationInput | Prisma.incomeOrderByWithRelationInput[]
+  cursor?: Prisma.incomeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IncomeScalarFieldEnum | Prisma.IncomeScalarFieldEnum[]
 }
 
 /**

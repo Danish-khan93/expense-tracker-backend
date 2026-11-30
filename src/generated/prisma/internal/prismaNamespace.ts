@@ -392,7 +392,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   user: 'user',
   category: 'category',
-  expense: 'expense'
+  expense: 'expense',
+  income: 'income'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -408,7 +409,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "category" | "expense"
+    modelProps: "user" | "category" | "expense" | "income"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -634,6 +635,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    income: {
+      payload: Prisma.$incomePayload<ExtArgs>
+      fields: Prisma.incomeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.incomeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$incomePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.incomeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$incomePayload>
+        }
+        findFirst: {
+          args: Prisma.incomeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$incomePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.incomeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$incomePayload>
+        }
+        findMany: {
+          args: Prisma.incomeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$incomePayload>[]
+        }
+        create: {
+          args: Prisma.incomeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$incomePayload>
+        }
+        createMany: {
+          args: Prisma.incomeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.incomeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$incomePayload>[]
+        }
+        delete: {
+          args: Prisma.incomeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$incomePayload>
+        }
+        update: {
+          args: Prisma.incomeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$incomePayload>
+        }
+        deleteMany: {
+          args: Prisma.incomeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.incomeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.incomeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$incomePayload>[]
+        }
+        upsert: {
+          args: Prisma.incomeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$incomePayload>
+        }
+        aggregate: {
+          args: Prisma.IncomeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIncome>
+        }
+        groupBy: {
+          args: Prisma.incomeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncomeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.incomeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncomeCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -718,6 +793,25 @@ export const ExpenseScalarFieldEnum = {
 } as const
 
 export type ExpenseScalarFieldEnum = (typeof ExpenseScalarFieldEnum)[keyof typeof ExpenseScalarFieldEnum]
+
+
+export const IncomeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  amount: 'amount',
+  title: 'title',
+  categoryId: 'categoryId',
+  paymentMetodeId: 'paymentMetodeId',
+  paymentMetodeName: 'paymentMetodeName',
+  note: 'note',
+  dateOfPayment: 'dateOfPayment',
+  statusName: 'statusName',
+  statusId: 'statusId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IncomeScalarFieldEnum = (typeof IncomeScalarFieldEnum)[keyof typeof IncomeScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -937,6 +1031,7 @@ export type GlobalOmitConfig = {
   user?: Prisma.userOmit
   category?: Prisma.categoryOmit
   expense?: Prisma.expenseOmit
+  income?: Prisma.incomeOmit
 }
 
 /* Types for Logging */

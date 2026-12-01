@@ -31,6 +31,7 @@ export type PaymentType = (typeof PaymentType)[keyof typeof PaymentType]
 
 
 export const Status = {
+  Received: 'Received',
   Paid: 'Paid',
   Pending: 'Pending',
   Rejected: 'Rejected'

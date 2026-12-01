@@ -1,8 +1,9 @@
 import { PaymentType, Type, Status } from "../generated/prisma/client.ts";
 import { ApiError } from "../utilities/customError.ts";
 
-export const getAllPaymentTypeService = () => {
+type STATUSTYPE = "income" | "expense";
 
+export const getAllPaymentTypeService = () => {
   const paymentMethodeType = Object.values(PaymentType).map((val, index) => {
     return {
       value: val,
@@ -34,18 +35,30 @@ export const getAllCategoryTypeService = () => {
   return categoryType;
 };
 
-export const getAllStatusService = () => {
-  const status = Object.values(Status).map((val, index) => {
-    return {
-      value: val,
-      id: index + 1,
-      label: val.replace(/([a-z])([A-Z])/g, "$1 $2"),
-    };
-  });
+export const getAllStatusService = (type: STATUSTYPE) => {
+  if (type !== "income" && type !== "expense") {
+    throw new ApiError(404, "Worng Type");
+  } else {
+    const status = Object.values(Status).filter((val, index) => {
+      if (type === "income") {
+        return val !== "Paid";
+      } else {
+        return val !== "Received";
+      }
+    });
+    
+    const finalStatus = status.map((value,index)=>{
+        return {
+          value: value,
+          id: index + 1,
+          label: value.replace(/([a-z])([A-Z])/g, "$1 $2"),
+        };
+      })
 
-  if (!status) {
-    throw new ApiError(500, "Failed to retrieve payment types");
+    if (!finalStatus) {
+      throw new ApiError(500, "Failed to retrieve payment types");
+    }
+
+    return finalStatus;
   }
-
-  return status;
 };

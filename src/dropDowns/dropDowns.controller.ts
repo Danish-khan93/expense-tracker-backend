@@ -5,6 +5,7 @@ import {
   getAllPaymentTypeService,
   getAllStatusService,
 } from "./dropDowns.services.ts";
+import { ApiError } from "../utilities/customError.ts";
 
 export const getAllPaymentTypeController = (req: Request, res: Response) => {
   const PaymentType = getAllPaymentTypeService();
@@ -36,16 +37,23 @@ export const getAllCategoryType = (req: Request, res: Response) => {
 };
 
 export const getAllStatus = (req: Request, res: Response) => {
-  const status = getAllStatusService();
+  const { type } = req?.query;
+  console.log(type);
 
-  res
-    .status(200)
-    .json(
-      new GlobalResponse(
-        "success",
-        200,
-        status,
-        "Get All Payment Type Successfully",
-      ),
-    );
+  if (type !== "income" && type !== "expense") {
+    throw new ApiError(400, "Invalid transaction type");
+  } else {
+    const status = getAllStatusService(type);
+
+    res
+      .status(200)
+      .json(
+        new GlobalResponse(
+          "success",
+          200,
+          status,
+          "Get All Payment Type Successfully",
+        ),
+      );
+  }
 };

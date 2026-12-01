@@ -46,6 +46,7 @@ enum PaymentType {
 }
 
 enum Status {
+  Received
   Paid
   Pending
   Rejected
